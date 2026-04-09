@@ -1,0 +1,8 @@
+; ../tau/test_roms/instr_test_many_instructions.asm
+Forever                          = $C088
+vblankwait1                      = $C05A
+Skip                             = $C05A
+vblankwait2                      = $C07E
+clrmem                           = $C05F
+RESET                            = $C000
+NMI                              = $C08B

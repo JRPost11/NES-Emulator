@@ -1,0 +1,22 @@
+image: "rust:latest"
+
+default:
+  before_script:
+    - rustc --version 
+    - cargo --version
+
+stages:
+  - test
+
+test-code:
+  stage: test
+  script:
+    - cargo test
+    - cargo install cargo-tarpaulin
+    - cargo tarpaulin --engine llvm
+
+lint-code:
+  stage: test
+  script:
+    - rustup component add clippy
+    - cargo clippy -- -D warnings
